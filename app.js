@@ -3,8 +3,8 @@ import {OrbitControls} from './vendor/OrbitControls.js';
 import {MeshoptDecoder} from './vendor/meshopt_decoder.module.js';
 
 // World: metres, y up, origin at the centre of the court. Plan north (model +y) is -z; the gate faces +z.
-const $=i=>document.getElementById(i),stage=$('stage'),cv=$('gl'),url=n=>(self.PAVILION_ASSETS||{})[n]||n;
-const CX=21.7,CY=13.7,EYE=1.6,MODEL_BYTES=/*BYTES*/8150948/*END*/;
+const $=i=>document.getElementById(i),stage=$('stage'),cv=$('gl'),url=n=>(self.PAVILION_ASSETS||{})[n]||n+'?v=2';
+const CX=21.7,CY=13.7,EYE=1.6,MODEL_BYTES=/*BYTES*/8147536/*END*/;
 const touch=matchMedia('(pointer:coarse)').matches;if(touch)document.body.classList.add('touch');
 const say=t=>{$('hint').textContent=t;$('hint').hidden=!t};
 
