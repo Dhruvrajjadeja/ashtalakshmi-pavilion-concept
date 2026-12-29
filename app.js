@@ -1,14 +1,15 @@
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
+import {build,TITLES} from './exhibits.js?v=3';
 import {MeshoptDecoder} from './vendor/meshopt_decoder.module.js';
 
 // World: metres, y up, origin at the centre of the court. Plan north (model +y) is -z; the gate faces +z.
-const $=i=>document.getElementById(i),stage=$('stage'),cv=$('gl'),url=n=>(self.PAVILION_ASSETS||{})[n]||n+'?v=2';
-const CX=21.7,CY=13.7,EYE=1.6,MODEL_BYTES=/*BYTES*/8147536/*END*/;
+const $=i=>document.getElementById(i),stage=$('stage'),cv=$('gl'),url=n=>(self.PAVILION_ASSETS||{})[n]||n+'?v=3';
+const CX=21.7,CY=13.7,EYE=1.6,MODEL_BYTES=/*BYTES*/7852568/*END*/;
 const touch=matchMedia('(pointer:coarse)').matches;if(touch)document.body.classList.add('touch');
 const say=t=>{$('hint').textContent=t;$('hint').hidden=!t};
 
-const U={mixE:{value:.35},cut:{value:99},day:{value:null},eve:{value:null}};
+const U={mixE:{value:.7},cut:{value:99},day:{value:null},eve:{value:null}};
 // All light is baked: albedo x (day or evening lightmap). Nothing is lit at run time.
 function material(d,map){
   const m=new THREE.ShaderMaterial({
@@ -92,9 +93,9 @@ async function start(){
     const m=new THREE.Mesh(g,material(d,maps[d.tex]));m.scale.setScalar(24);m.position.set(10-CX,2-CY,-.2);if(d.glass)m.renderOrder=2;root.add(m)}
 
   // hall floor around the plot, fading into the backdrop
-  const bgD=new THREE.Color(0xe6dcd2),bgE=new THREE.Color(0x1d1626),bg=new THREE.Color;scene.background=bg;
+  const bgD=new THREE.Color(0xe6dcd2),bgE=new THREE.Color(0x120d0b),bg=new THREE.Color;scene.background=bg;
   const gm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{mixE:U.mixE},vertexShader:'varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`uniform float mixE;varying vec2 p;void main(){vec2 q=max(abs(p)-vec2(11.5,11.),0.);float d=length(q),r=smoothstep(34.,12.,length(p));vec3 c=mix(vec3(.70,.64,.59),vec3(.075,.055,.10),mixE);gl_FragColor=vec4(mix(c*.62,c,smoothstep(0.,1.4,d)),r);
+    fragmentShader:`uniform float mixE;varying vec2 p;void main(){vec2 q=max(abs(p)-vec2(11.5,11.),0.);float d=length(q),r=smoothstep(34.,12.,length(p));vec3 c=mix(vec3(.70,.64,.59),vec3(.085,.058,.04),min(1.,mixE*1.3));gl_FragColor=vec4(mix(c*.62,c,smoothstep(0.,1.4,d)),r);
     #include <colorspace_fragment>
     }`});
   gm.toneMapped=false;const ground=new THREE.Mesh(new THREE.CircleGeometry(36,64),gm);ground.position.z=-.11;ground.renderOrder=-1;root.add(ground);
@@ -103,6 +104,7 @@ async function start(){
   const hm=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(hc),blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}),halos=new THREE.Group;scene.add(halos);
   for(const[x,y,z,s]of[[17.41,3.65,2.82,1.3],[18.38,5.09,3.37,1.3],[19.43,5.9,3.48,1.3],[24.06,5.9,3.48,1.3],[25.11,5.09,3.37,1.3],[26.07,3.65,2.82,1.3],[26.47,18.4,2.4,1],[27.6,19.53,2.47,1],[28.73,20.66,2.4,1]]){const h=new THREE.Sprite(hm);h.position.set(x-CX,z,CY-y);h.scale.setScalar(s);halos.add(h)}
 
+  const ex=await build({scene,url,wake:()=>wake(),mixE:U.mixE,aniso});
   // walking: 5 cm grid, already shrunk by a visitor's shoulder width
   const K=head.walk,wc=document.createElement('canvas');wc.width=K.w;wc.height=K.h;const wx=wc.getContext('2d',{willReadFrequently:true});wx.drawImage(walkI,0,0);const wd=wx.getImageData(0,0,K.w,K.h).data;
   const cell=(x,z)=>{const i=Math.floor((x+CX-K.x0)/K.cs),j=Math.floor((CY-z-K.y0)/K.cs);return i>=0&&j>=0&&i<K.w&&j<K.h?(j*K.w+i)*4:-1};
@@ -111,7 +113,7 @@ async function start(){
 
   const orbit=new OrbitControls(cam,cv);orbit.maxPolarAngle=1.52;orbit.minDistance=2.5;orbit.maxDistance=48;orbit.enableDamping=true;orbit.dampingFactor=.09;orbit.screenSpacePanning=false;
   let walk=false,yaw=0,pitch=0,pos=new THREE.Vector3(0,EYE,14),goal=null,tween=null,dirty=2,last=0,bob=0;const keys={},joy={x:0,y:0};
-  const wake=()=>{dirty=2};orbit.addEventListener('change',wake);
+  function wake(){dirty=2};orbit.addEventListener('change',wake);
 
   // resolution follows the frame rate: sharp when still, lighter while moving on slow machines
   const top=Math.min(devicePixelRatio||1,2);let q=top,slow=0,fast=0,full=true;
@@ -126,13 +128,13 @@ async function start(){
   function overview(p,t){setMode(false);const T=new THREE.Vector3(...t);orbit.enabled=false;fly(new THREE.Vector3(...p),T,()=>{orbit.target.copy(T);orbit.enabled=!walk;orbit.update()})}
   const far=()=>stage.clientWidth<stage.clientHeight?1.45:1,aerial=()=>overview([-13*far(),16*far(),22*far()],[-.6,0,1.6]);
   function stand(x,z,tx,tz){const c=nearest(x,z);if(!walk)setMode(true);goal=null;pos.set(c[0],EYE,c[1]);const p=pos.clone(),t=new THREE.Vector3(tx,EYE-.12,tz);yaw=Math.atan2(-(tx-p.x),-(tz-p.z));pitch=-.03;fly(p,t)}
-  const HALLS=[['Gate',270,13.6,4],['Court',null],['Mandapa 1',225],['Mandapa 2',180],['Mandapa 3',135],['Mandapa 4',90],['Mandapa 5',45],['Mandapa 6',0],['Mandapa 7',315]];
+  const HALLS=[['Gate',270,13.6,4],['Court',null],['1 Connectivity',225,0,0,1],['2 Hydropower',180,0,0,2],['3 Textiles',135,0,0,3],['4 GI products',90,0,0,4],['5 Skills',45,0,0,5],['6 States',0,0,0,6],['7 NID',315,0,0,7]];
   const go=h=>{if(h[1]==null)return stand(-2.9,3.4,2.2,-4);const a=h[1]*Math.PI/180,r=h[2]||5.1,e=h[3]||12;stand(Math.cos(a)*r,-Math.sin(a)*r,Math.cos(a)*e,-Math.sin(a)*e)};
-  for(const h of HALLS){const b=document.createElement('button');b.textContent=h[0];b.id='h-'+h[0].toLowerCase().replace(' ','-');b.onclick=()=>go(h);$('halls').append(b)}
+  for(const h of HALLS){const b=document.createElement('button');b.textContent=h[0];b.id='h-'+h[0].toLowerCase().replaceAll(' ','-');b.onclick=()=>{go(h);if(h[4]){say(TITLES[h[4]][0]+'. '+TITLES[h[4]][1]);clearTimeout(say.t);say.t=setTimeout(()=>say(''),8000)}};$('halls').append(b)}
   $('m-walk').onclick=()=>{if(!walk)go(HALLS[0]);cv.focus({preventScroll:true})};$('m-orbit').onclick=aerial;
   function roof(on){U.cut.value=on?2.25:99;press('m-roof',on);halos.visible=!on;wake()}
   $('m-roof').onclick=()=>{const on=U.cut.value>9;if(on&&walk)aerial();roof(on)};
-  const light=()=>{const e=+$('time').value;U.mixE.value=e;bg.lerpColors(bgD,bgE,e);hm.opacity=e*e;document.body.classList.toggle('night',e>.55);wake()};$('time').oninput=light;light();
+  const light=()=>{const e=+$('time').value;U.mixE.value=e;bg.lerpColors(bgD,bgE,Math.min(1,e*1.3));ex.light(e);hm.opacity=e*e;document.body.classList.toggle('night',e>.55);wake()};$('time').oninput=light;light();
 
   // input
   const typing=()=>document.activeElement&&document.activeElement.id==='time';
