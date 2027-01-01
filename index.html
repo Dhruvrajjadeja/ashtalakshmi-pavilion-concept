@@ -1,6 +1,108 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8">
 <title>Ashtalakshmi Pavilion</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..600&family=Libre+Baskerville:ital@0;1&display=swap">
-<style>body{margin:0;background:#1c1715;color:#f3efe5;font:17px/1.5 "Libre Baskerville",Georgia,serif}header{padding:clamp(24px,5vw,56px) clamp(16px,4vw,48px) 20px}h1{font:400 clamp(32px,6vw,68px)/1.05 Cinzel,Georgia,serif;margin:0}p{margin:10px 0 0;color:#d9cdb8}main{display:grid;gap:clamp(18px,3vw,36px);padding:0 clamp(0px,4vw,48px) 60px;max-width:1500px}figure{margin:0}img{display:block;width:100%;height:auto;border-radius:4px}figcaption{font:400 clamp(19px,2.2vw,26px)/1.2 Cinzel,Georgia,serif;padding:12px 16px 0 2px}@media(max-width:700px){figcaption{padding-left:16px}img{border-radius:0}}</style></head>
-<body><header><h1>Ashtalakshmi Pavilion</h1><p>Preview of the new design, 1 January 2027. The walkthrough will open at this link.</p></header><main><figure><img src="./pics/entrance.webp" width="1280" height="720" alt="Entrance arch"><figcaption>Entrance arch</figcaption></figure><figure><img src="./pics/court.webp" width="1280" height="720" alt="The court and the centre structure"><figcaption>The court and the centre structure</figcaption></figure><figure><img src="./pics/centre.webp" width="1280" height="720" alt="Live loom under the star canopy" loading=lazy><figcaption>Live loom under the star canopy</figcaption></figure><figure><img src="./pics/a.webp" width="1280" height="720" alt="Bay A: Connectivity" loading=lazy><figcaption>Bay A: Connectivity</figcaption></figure><figure><img src="./pics/b.webp" width="1280" height="720" alt="Bay B: Energy" loading=lazy><figcaption>Bay B: Energy</figcaption></figure><figure><img src="./pics/c.webp" width="1280" height="720" alt="Bay C: Social" loading=lazy><figcaption>Bay C: Social</figcaption></figure><figure><img src="./pics/d.webp" width="1280" height="720" alt="Bay D: GI products" loading=lazy><figcaption>Bay D: GI products</figcaption></figure><figure><img src="./pics/e.webp" width="1280" height="720" alt="Bay E: Textiles" loading=lazy><figcaption>Bay E: Textiles</figcaption></figure><figure><img src="./pics/g.webp" width="1280" height="720" alt="Bay G: States" loading=lazy><figcaption>Bay G: States</figcaption></figure><figure><img src="./pics/h.webp" width="1280" height="720" alt="Bay H: States" loading=lazy><figcaption>Bay H: States</figcaption></figure><figure><img src="./pics/above.webp" width="1280" height="720" alt="The whole pavilion from above" loading=lazy><figcaption>The whole pavilion from above</figcaption></figure></main></body></html>
+<meta name="description" content="3D walkthrough of the Ashtalakshmi Pavilion design for the eight North East states, Vibrant Gujarat 2027.">
+<meta property="og:title" content="Ashtalakshmi Pavilion">
+<meta property="og:description" content="Walk through the pavilion design for the eight states of the North East.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dhruvrajjadeja.github.io/ashtalakshmi-pavilion-concept/">
+<meta property="og:image" content="https://dhruvrajjadeja.github.io/ashtalakshmi-pavilion-concept/preview.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..600&family=Libre+Baskerville:ital,wght@0,400..700;1,400&display=swap">
+<link rel="modulepreload" href="./lib/three.module.min.js"><link rel="modulepreload" href="./app.js?v=5"><link rel="modulepreload" href="./m0.js"><link rel="preload" as="image" href="./layers.webp" media="(min-width:861px)">
+<style>
+:root{color-scheme:dark;--red:#7a2229;--cream:#f3efe5;--ink:#2b2623;--gold:#c9a86a;--bar:#1f1b19ea;--line:#ffffff24}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#2a2624;color:var(--cream);font:16px/1.55 "Libre Baskerville",Baskerville,Georgia,serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0;cursor:grab}
+canvas#c:active{cursor:grabbing}body.free canvas#c{cursor:none}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:400;margin:0;line-height:1.08;text-wrap:balance}
+p{margin:0}
+button,summary,select{font:400 15px/1.2 "Libre Baskerville",Baskerville,Georgia,serif;color:inherit;background:none;border:0;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover,summary:hover{background:#ffffff1f}
+:is(button,summary,input,select,a):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.solid{background:var(--red);color:#fff}.solid:hover{background:#93303a}
+[hidden]{display:none!important}
+#fade{position:fixed;inset:0;background:#1c1715;opacity:0;pointer-events:none;transition:opacity .2s}
+#fade.on{opacity:1}
+/* start */
+#intro{position:fixed;inset:0;display:flex;align-items:flex-end;background:#2a2624 url(./pics/front.webp) center/cover no-repeat;z-index:5}
+#intro>div{width:100%;padding:clamp(20px,5vw,64px);padding-top:30vh;background:linear-gradient(0deg,#140f0ee6 0,#140f0ea8 45%,#140f0e00)}
+#intro h1{font-size:clamp(44px,8vw,104px)}
+#intro p{font-size:clamp(18px,2vw,24px);margin:12px 0 24px;max-width:34em}
+#intro .go{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#intro .go button{min-height:56px;padding:0 26px;font-size:19px}
+#intro .go button:not(.solid){background:#1c1715b8}
+#load{font-weight:600;min-height:56px;display:flex;align-items:center;gap:14px}#load i{display:block;width:min(260px,40vw);height:6px;background:#ffffff38;border-radius:3px;overflow:hidden}#load b{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+/* walking */
+#dot{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #0007;pointer-events:none}
+#where{position:fixed;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:var(--bar);border-radius:12px;padding:8px 10px 8px 18px;max-width:calc(100% - 32px);min-height:56px}
+#where span{font:400 23px/1.1 Cinzel,Georgia,serif}
+#where button{background:#ffffff1f;white-space:nowrap}
+#tip{position:fixed;left:50%;top:22px;transform:translateX(-50%);background:var(--bar);border-radius:10px;padding:9px 18px 7px;font-weight:500;max-width:calc(100% - 32px);text-align:center;transition:opacity .5s;pointer-events:none}
+#tip.off{opacity:0}
+#stick{position:fixed;left:22px;bottom:max(96px,env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;background:#1c171566;border:2px solid #ffffff5c;touch-action:none}
+#stick i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#ffffffd0}
+#menu{position:fixed;right:14px;top:14px;background:var(--bar)}
+/* viewing, after Esc */
+#ui{position:fixed;inset:0;pointer-events:none}#ui>*{pointer-events:auto}
+#top{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;background:var(--bar);padding:8px 12px 8px 20px}
+#top h1{font-size:21px;font-weight:500;margin-right:auto;padding-top:2px}
+#modes{display:flex;gap:4px}#modes button{width:48px;padding:0;display:grid;place-items:center}
+#more{position:absolute;right:12px;top:66px;width:210px;background:var(--bar);border-radius:12px;padding:8px;z-index:2}#more button{display:block;width:100%;text-align:left}#b-more{display:flex;align-items:center;gap:9px}#b-more svg{transition:transform .15s}#b-more[aria-expanded=true] svg{transform:rotate(180deg)}#b-more[aria-expanded=true]{background:#ffffff2e}#more button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+#modes button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+#resume{white-space:nowrap;position:absolute;left:50%;bottom:66px;transform:translateX(-50%);min-height:56px;padding:0 30px;font-size:20px;box-shadow:0 6px 30px #0008}body.m-look #where,body.m-tour #where{bottom:138px}
+#stops{position:absolute;right:14px;top:70px;width:300px;max-height:calc(100% - 90px);overflow:auto;background:var(--bar);border-radius:12px;padding:8px;scrollbar-width:thin;z-index:2}
+#stops ol{list-style:none;margin:0;padding:0}
+#stops button{display:flex;gap:11px;align-items:center;width:100%;text-align:left;padding:0 10px;font-weight:500}
+#stops i{flex:none;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff66;font:400 14px/28px Cinzel,serif;text-align:center}
+#show{position:absolute;right:14px;top:70px;width:262px;background:var(--bar);border-radius:12px;padding:8px;z-index:2}
+#show h3{font-size:18px;padding:10px 10px 4px}#show h3+label{margin-top:2px}#show{max-height:calc(100% - 90px);overflow:auto;scrollbar-width:thin}
+#show p{padding:8px 10px 6px;font-size:15px;line-height:1.3;opacity:.9}
+body.bare :is(#ui,#where,#dot,#tip,#menu,#stick,#card){visibility:hidden}
+#marks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#show label{display:flex;gap:11px;align-items:center;min-height:42px;padding:0 10px;border-radius:8px;cursor:pointer;font-weight:500}#show label:hover{background:#ffffff1f}#show input{width:20px;height:20px;accent-color:var(--gold);margin:0}
+#say{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:var(--bar);border-radius:10px;padding:8px 18px 6px;font-weight:500;max-width:calc(100% - 32px);text-align:center}
+.bar{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);display:flex;gap:12px;align-items:center;background:var(--bar);border-radius:12px;padding:4px 16px 4px 6px;width:min(520px,calc(100% - 32px))}
+.bar input{flex:1;height:44px;accent-color:var(--gold);margin:0;cursor:pointer}.bar label{padding-left:12px;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:500}
+#levels{position:absolute;left:14px;bottom:14px;width:300px;background:var(--bar);border-radius:12px;padding:12px 16px}
+#levels li{display:flex;gap:12px;align-items:baseline;padding:5px 0}#levels ul{list-style:none;margin:0;padding:0}#levels b{flex:none;width:26px;height:26px;border-radius:50%;text-align:center;font:700 15px/27px Cinzel;color:#fff}
+/* card, pictures, idea */
+#card{position:fixed;right:18px;top:76px;width:min(400px,calc(100% - 36px));max-height:calc(100% - 96px);overflow:auto;background:var(--cream);color:var(--ink);border-radius:14px;padding:22px 24px 20px;box-shadow:0 10px 50px #0009;z-index:3}
+#card h2{font-size:32px;padding-right:44px;color:var(--red)}#card p{margin-top:12px}#card ul{margin:12px 0 0;padding-left:20px}#card li{margin:5px 0}#card small{display:block;margin-top:14px;font-size:15px;color:#5c514b}
+.x{position:absolute;right:8px;top:8px;width:44px;padding:2px 0 0;font-size:26px;line-height:1}
+.over{position:fixed;inset:0;background:#140f0e;z-index:4;display:flex;flex-direction:column}
+#pics img{flex:1;min-height:0;width:100%;object-fit:contain}
+#pics div{display:flex;align-items:center;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}#pics p{flex:1;font-weight:500;text-align:center}
+#idea{background:var(--cream);color:var(--ink);overflow:auto;display:block}
+#idea>div{max-width:1080px;margin:0 auto;padding:clamp(28px,6vw,72px) clamp(20px,5vw,48px) 60px}
+#idea h2{font-size:clamp(38px,6vw,68px);color:var(--red);max-width:12em}#idea .lead{font-size:clamp(20px,2.2vw,25px);margin:18px 0 38px;max-width:36em}
+#idea section{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 40px;padding:22px 0;border-top:2px solid #1c171526}#idea h3{font-size:27px}#idea section p+p{margin-top:10px}
+#idea .x{position:fixed;right:18px;top:14px;background:var(--red);color:#fff;z-index:1}
+#idea table{border-collapse:collapse;width:100%}#idea td{padding:8px 14px 8px 0;border-top:1px solid #1c171526;vertical-align:top}#idea tr:first-child td{border:0;padding-top:0}#idea td:first-child{font-weight:700;white-space:nowrap}
+body.m-look.carded #where{display:none}
+@media(max-width:860px){#top{padding:6px 8px}#top h1{display:none}#modes{margin-right:auto}#more #full{display:none}#more,#stops,#show{top:64px;right:8px;max-height:calc(100% - 80px)}#say{display:none}#idea section{grid-template-columns:minmax(0,1fr)}#card{top:auto;bottom:12px;right:12px;width:calc(100% - 24px);max-height:62%;z-index:4}.bar{bottom:20px}#levels{left:10px;right:10px;width:auto;bottom:84px;padding:8px 14px;font-size:15px}#levels li{padding:2px 0}body.m-look #resume{bottom:26px}#where{bottom:26px}#where span{font-size:20px}body.m-look #where{bottom:98px}body.m-tour #where{bottom:92px;left:50%;right:auto;transform:translateX(-50%)}:is(body.m-walk,body.m-look) #where{left:auto;right:12px;transform:none;max-width:calc(100% - 178px);flex-direction:column;align-items:stretch;padding:10px;gap:6px;text-align:center}}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="3D view of the pavilion"></canvas><canvas id="marks" hidden></canvas><div id="fade"></div>
+<div id="dot" hidden></div><p id="tip" class="off" role="status"></p>
+<div id="where" hidden><span id="w-name"></span><button id="w-more">Details</button></div>
+<div id="stick" hidden aria-hidden="true"><i></i></div><button id="menu" hidden>Menu</button>
+<div id="ui" hidden>
+<header id="top"><h1>Ashtalakshmi Pavilion</h1><nav id="modes" aria-label="Way of viewing"><button data-m="look" aria-pressed="true" aria-label="Walk" title="Walk"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.2" r="1.7"/><path d="M12.6 8.2 10.8 14l3.4 2.6.9 4.6M10.8 14l-1 3.4L7 21M12.6 8.2l-3.4 1.4-1.4 3M12.6 8.2l1.7 3.1 3 1.1"/></svg></button><button data-m="orbit" aria-pressed="false" aria-label="Orbit" title="Orbit"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.4"/><ellipse cx="12" cy="12" rx="10" ry="4.3" transform="rotate(-24 12 12)"/><circle cx="19.6" cy="6.1" r="1.5" fill="currentColor" stroke="none"/></svg></button><button data-m="plan" aria-pressed="false" aria-label="Plan" title="Plan"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3z"/><circle cx="12" cy="12" r="1.8"/><path d="M12 6v2.5M12 15.5V18M6 12h2.5M15.5 12H18"/></svg></button></nav><button id="b-more" aria-expanded="false" aria-controls="more">More<svg viewBox="0 0 12 8" width="12" height="8" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m1 1.500 5 5 5-5"/></svg></button></header>
+<button id="resume" class="solid">Continue walking</button>
+<div id="more" hidden><button id="b-tour" data-m="tour" aria-pressed="false">Tour</button><button id="b-stops">Stops</button><button id="b-show">Show</button><button id="b-pics">Pictures</button><button id="b-idea">Idea</button><button id="full">Full screen</button></div>
+<nav id="stops" aria-label="Stops" hidden><ol></ol></nav>
+<div id="show" hidden></div>
+<div id="tourbar" class="bar" hidden><button id="t-play">Pause</button><input id="t-pos" type="range" min="0" max="1" step="0.0005" value="0" aria-label="Position in the tour"></div>
+<div id="cutbar" class="bar" hidden><label for="c-pos">Cut at <span id="c-val">4.5</span> m</label><input id="c-pos" type="range" min="0.3" max="4.5" step="0.05" value="4.5"></div>
+
+<p id="say"></p></div>
+<aside id="card" hidden aria-live="polite"><button class="x" aria-label="Close details">&times;</button><div></div></aside>
+<div id="pics" class="over" hidden role="dialog" aria-label="Pictures"><img alt=""><div><button data-d="-1">Back</button><p></p><button data-d="1">Next</button><button id="p-x" class="solid">Close</button></div></div>
+<div id="idea" class="over" hidden role="dialog" aria-label="Design idea"><button class="x" aria-label="Close design idea">&times;</button><div></div></div>
+<div id="intro"><div><h1>Ashtalakshmi Pavilion</h1><p>Eight states, eight kinds of wealth. Vibrant Gujarat 2027, Hall 5, plot P-2.</p><div id="load" role="status">Opening the pavilion<i><b></b></i></div><div class="go" hidden><button id="g-walk" class="solid">Walk in</button><button id="g-tour">Guided tour</button><button id="g-pics">Pictures</button></div></div></div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script type="module" src="./app.js?v=5"></script>
+</body></html>
