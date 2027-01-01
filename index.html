@@ -1,40 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ashtalakshmi pavilion walkthrough</title>
-<meta name="claude:search" content="Interactive 3D preview and first-person walkthrough of the Ashtalakshmi exhibition pavilion: bamboo-mat barrel vaults around a court, a carved gate with a rhino, seven themed mandapas: connectivity, hydropower, textiles, GI products, skill development, state pavilions and the NID collection. Orbit from above, walk at eye level with keyboard, mouse or touch, jump between halls on a small map, and fade the lighting from daytime to evening. Also: virtual tour, archviz viewer, exhibition stall.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&display=swap">
-<style>
-:root{color-scheme:dark;--deep:#4a0c29;--ink:#fff4e8;--gold:#f6b13c}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:#e6dcd2;color:var(--ink);font:16px/1.35 Mukta,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
-#stage{flex:1;position:relative;overflow:hidden;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none}
-canvas#gl{display:block;position:absolute;inset:0;width:100%;height:100%;outline-offset:-3px;cursor:grab}canvas#gl:active{cursor:grabbing}
-h1{position:absolute;left:20px;top:16px;margin:0;font:400 clamp(24px,3.6vw,38px)/1.05 Marcellus,Georgia,serif;color:#4a0c29;pointer-events:none;transition:color .3s}
-.walk h1{background:#4a0c29e6;color:var(--ink);font-size:20px;padding:9px 14px;border-radius:6px}.night h1{color:var(--ink)}
-#hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#4a0c29e6;border-radius:6px;padding:7px 14px;font-size:15px;text-align:center;pointer-events:none;max-width:calc(100% - 32px)}
-#map{position:absolute;right:16px;top:16px;width:clamp(116px,17vw,176px);aspect-ratio:1;border-radius:8px;background:#4a0c29e6;cursor:pointer}
-#load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:#4a0c29;text-align:center;padding:20px}
-#load i{display:block;width:min(280px,70vw);height:6px;border-radius:3px;background:#ffffff2e;overflow:hidden}#load b{display:block;height:100%;width:0;background:var(--gold)}
-footer{background:var(--deep);padding:10px 20px 12px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
-.set{display:flex;gap:6px}.scroll{overflow-x:auto;flex:0 1 auto;scrollbar-width:none}
-button{font:500 16px/1 Mukta,system-ui,sans-serif;color:var(--ink);background:none;border:1px solid #ffffff52;border-radius:6px;min-height:44px;min-width:44px;padding:0 13px;cursor:pointer;white-space:nowrap;flex:none}
-button:hover{background:#ffffff1c}button[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-#halls{order:3;flex-basis:100%}label{display:flex;align-items:center;gap:10px;font-size:15px;flex:0 1 300px;margin-left:auto}input{flex:1;height:30px;margin:0;accent-color:var(--gold)}
-#stick{position:absolute;left:22px;bottom:22px;width:116px;height:116px;border-radius:50%;background:#4a0c2980;border:2px solid #fff4e880;display:none}#stick i{position:absolute;left:33px;top:33px;width:46px;height:46px;border-radius:50%;background:var(--ink)}
-.touch.walk #stick{display:block}.touch.walk #hint{bottom:150px}
-@media(max-width:700px){footer{padding:8px 12px 10px;gap:8px}button{padding:0 11px}h1{left:14px;top:12px;max-width:52vw}label{flex:1 1 150px;margin:0}#map{right:12px;top:12px}}
-</style>
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-</head><body>
-<div id="stage"><canvas id="gl" tabindex="0" aria-label="3D view of the pavilion"></canvas><h1>Ashtalakshmi pavilion</h1>
-<canvas id="map" width="352" height="352" aria-label="Plan. Click to go there"></canvas><div id="stick"><i></i></div><div id="hint" hidden></div>
-<div id="load"><span id="msg">Loading the pavilion…</span><i><b id="bar"></b></i></div></div>
-<footer>
-<div class="set"><button id="m-orbit" aria-pressed="true">Overview</button><button id="m-walk" aria-pressed="false">Walk</button><button id="m-roof" aria-pressed="false">Roofs off</button></div>
-<div class="set scroll" id="halls"></div>
-<label for="time"><span>Day</span><input type="range" id="time" min="0" max="1" step="0.01" value="0.7" aria-label="Lighting from day to evening"><span>Evening</span></label>
-</footer>
-<script type="module" src="./app.js?v=3"></script>
-</body></html>
+<title>Ashtalakshmi Pavilion</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..600&family=Libre+Baskerville:ital@0;1&display=swap">
+<style>body{margin:0;background:#1c1715;color:#f3efe5;font:17px/1.5 "Libre Baskerville",Georgia,serif}header{padding:clamp(24px,5vw,56px) clamp(16px,4vw,48px) 20px}h1{font:400 clamp(32px,6vw,68px)/1.05 Cinzel,Georgia,serif;margin:0}p{margin:10px 0 0;color:#d9cdb8}main{display:grid;gap:clamp(18px,3vw,36px);padding:0 clamp(0px,4vw,48px) 60px;max-width:1500px}figure{margin:0}img{display:block;width:100%;height:auto;border-radius:4px}figcaption{font:400 clamp(19px,2.2vw,26px)/1.2 Cinzel,Georgia,serif;padding:12px 16px 0 2px}@media(max-width:700px){figcaption{padding-left:16px}img{border-radius:0}}</style></head>
+<body><header><h1>Ashtalakshmi Pavilion</h1><p>Preview of the new design, 1 January 2027. The walkthrough will open at this link.</p></header><main><figure><img src="./pics/entrance.webp" width="1280" height="720" alt="Entrance arch"><figcaption>Entrance arch</figcaption></figure><figure><img src="./pics/court.webp" width="1280" height="720" alt="The court and the centre structure"><figcaption>The court and the centre structure</figcaption></figure><figure><img src="./pics/centre.webp" width="1280" height="720" alt="Live loom under the star canopy" loading=lazy><figcaption>Live loom under the star canopy</figcaption></figure></main></body></html>
