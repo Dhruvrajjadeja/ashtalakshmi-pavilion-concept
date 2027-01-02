@@ -1,5 +1,7 @@
 # Credits
 
+This version is built on the 3D walkthrough by Dhruvraj Jadeja, with the layout changed to CAD R03.
+
 - **The people and their movements** are based on the [Microsoft Rocketbox library](https://github.com/microsoft/Microsoft-Rocketbox), dressed and reduced for this model. MIT License, Copyright (c) 2020 Microsoft.
 - **three.js**, in `lib/`. MIT License, Copyright 2010-2024 Three.js Authors.
 - **Fonts** Cinzel, Libre Baskerville and Noto Serif Devanagari. SIL Open Font License.
