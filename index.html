@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..600&family=Libre+Baskerville:ital,wght@0,400..700;1,400&display=swap">
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<link rel="modulepreload" href="./lib/three.module.min.js"><link rel="modulepreload" href="./app.js?v=7"><link rel="modulepreload" href="./m0.js"><link rel="preload" as="image" href="./layers.webp" media="(min-width:861px)">
+<link rel="modulepreload" href="./lib/three.module.min.js"><link rel="modulepreload" href="./app.js?v=r03"><link rel="modulepreload" href="./m0.js?v=r03"><link rel="preload" as="image" href="./layers.webp?v=r03" media="(min-width:861px)">
 <style>
 :root{color-scheme:dark;--red:#7a2229;--cream:#f3efe5;--ink:#2b2623;--gold:#c9a86a;--bar:#1f1b19ea;--line:#ffffff24}
 *{box-sizing:border-box;min-width:0}
@@ -25,7 +25,7 @@ button:hover,summary:hover{background:#ffffff1f}
 #fade{position:fixed;inset:0;background:#1c1715;opacity:0;pointer-events:none;transition:opacity .2s}
 #fade.on{opacity:1}
 /* start */
-#intro{position:fixed;inset:0;display:flex;align-items:flex-end;background:#2a2624 url(./pics/front.webp) center/cover no-repeat;z-index:5}
+#intro{position:fixed;inset:0;display:flex;align-items:flex-end;background:#2a2624 url(./pics/front.webp?v=r03) center/cover no-repeat;z-index:5}
 #intro>div{width:100%;padding:clamp(20px,5vw,64px);padding-top:16vh;background:linear-gradient(0deg,#140f0ef2 0,#140f0eb8 42%,#140f0e00)}
 #intro h1{font-size:clamp(33px,4.4vw,62px)}
 #intro p{font-size:clamp(18px,2vw,24px);margin:12px 0 24px;max-width:34em}
@@ -100,5 +100,5 @@ body.m-look.carded #where{display:none}
 <div id="pics" class="over" hidden role="dialog" aria-label="Pictures"><img alt=""><div><button data-d="-1">Back</button><p></p><button data-d="1">Next</button><button id="p-x" class="solid">Close</button></div></div>
 <div id="idea" class="over" hidden role="dialog" aria-label="Design idea"><button class="x" aria-label="Close design idea">&times;</button><div></div></div>
 <div id="intro"><div><h1>Ashtalakshmi Pavilion</h1><p>New version on the CAD R03 floor plan. Vibrant Gujarat 2027, Hall 5.</p><div id="load" role="status">Opening the pavilion<i><b></b></i></div><div class="go" hidden><button id="g-walk" class="solid">Walk in</button><button id="g-tour">Guided tour</button><button id="g-pics">Pictures</button></div></div></div>
-<script type="module" src="./app.js?v=7"></script>
+<script type="module" src="./app.js?v=r03"></script>
 </body></html>

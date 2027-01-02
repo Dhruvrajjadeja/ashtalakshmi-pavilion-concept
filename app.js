@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {OrbitControls} from './lib/OrbitControls.js';
-import {CARDS, PICS, IDEA, PARTS} from './text.js';
-import {People} from './people.js';
+import {CARDS, PICS, IDEA, PARTS} from './text.js?v=r03';
+import {People} from './people.js?v=r03';
 
 const $ = id => document.getElementById(id), canvas = $('c'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
 const EYE = 1.62, V = (...a) => new T.Vector3(...a), clamp = T.MathUtils.clamp, smooth = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
@@ -220,7 +220,7 @@ $('c-pos').oninput = e => { U.uCut.value = +e.target.value; $('c-val').textConte
 const NAMES = {Route: 'Red PM path', People: 'People', Hall: 'Exhibition hall'};
 $('show').insertAdjacentHTML('beforeend', '<h3>Layers</h3>' + Object.entries(NAMES).map(([k, n]) => `<label><input type="checkbox" data-k="${k}" ${on[k] ? 'checked' : ''}>${n}</label>`).join('') + '<label><input type="checkbox" data-k="lite">Lighter graphics</label>' + (touch ? '' : '<p>Press H to hide all controls, for a clean picture</p>'));
 $('show').onchange = e => { const k = e.target.dataset.k; if (k === 'lite') { opt.lite = e.target.checked; size(); } else on[k] = +e.target.checked; show(); };
-let pi = 0; const pics = $('pics'), pic = d => { pi = (pi + d + PICS.length) % PICS.length; pics.querySelector('img').src = `./pics/${PICS[pi][0]}.webp`; pics.querySelector('img').alt = PICS[pi][1]; pics.querySelector('p').textContent = `${PICS[pi][1]} (${pi + 1} of ${PICS.length})`; new Image().src = `./pics/${PICS[(pi + 1) % PICS.length][0]}.webp`; };
+let pi = 0; const pics = $('pics'), pic = d => { pi = (pi + d + PICS.length) % PICS.length; pics.querySelector('img').src = `./pics/${PICS[pi][0]}.webp?v=r03`; pics.querySelector('img').alt = PICS[pi][1]; pics.querySelector('p').textContent = `${PICS[pi][1]} (${pi + 1} of ${PICS.length})`; new Image().src = `./pics/${PICS[(pi + 1) % PICS.length][0]}.webp?v=r03`; };
 function openPics() { pics.hidden = false; pic(0); $('p-x').focus(); } function closePics() { pics.hidden = true; dirty = true; } $('p-x').onclick = closePics; pics.onclick = e => { if (e.target.dataset.d) pic(+e.target.dataset.d); };
 $('idea').lastElementChild.innerHTML = IDEA; function closeIdea() { $('idea').hidden = true; dirty = true; } $('b-idea').onclick = () => { $('idea').hidden = false; $('idea').scrollTop = 0; $('idea').querySelector('.x').focus(); }; $('idea').querySelector('.x').onclick = closeIdea;
 
@@ -230,10 +230,10 @@ function sharpen() {
   if (mode === 'plan' || mode === 'orbit' || !ready2) return; const p = cam.position, K = opt.light || opt.lite ? 5 : 12, d = V(), want = new Set();
   for (const o of panels.map(q => ({q, d: d.subVectors(p, q.mid).length(), f: d.dot(q.nor), a: q.far})).filter(o => o.f > 0 && o.d < o.a).sort((a, b) => a.d - b.d)) { if (want.size >= K) break; want.add(o.q.name); }
   let busy = 0; for (const t of sharpTex.values()) if (!t.tex) busy++;
-  for (const n of want) if (!sharpTex.has(n) && busy < 2) { busy++; const e = {tex: null}; sharpTex.set(n, e); image(`./${opt.light ? 'q' : 'p'}/${n}.webp`).then(i => { e.tex = texture(i); gl.initTexture(e.tex); for (const q of panels) if (q.name === n) { q.mat.uniforms.uMap.value = e.tex; q.mat.uniforms.uRect.value = new T.Vector4(0, 0, 1, 1); } dirty = true; }).catch(() => sharpTex.delete(n)); }
+  for (const n of want) if (!sharpTex.has(n) && busy < 2) { busy++; const e = {tex: null}; sharpTex.set(n, e); image(`./${opt.light ? 'q' : 'p'}/${n}.webp?v=r03`).then(i => { e.tex = texture(i); gl.initTexture(e.tex); for (const q of panels) if (q.name === n) { q.mat.uniforms.uMap.value = e.tex; q.mat.uniforms.uRect.value = new T.Vector4(0, 0, 1, 1); } dirty = true; }).catch(() => sharpTex.delete(n)); }
   for (const [n, e] of sharpTex) if (e.tex && !want.has(n) && (sharpTex.size > K + 4 || !panels.some(q => q.name === n && d.subVectors(p, q.mid).length() < q.far + 3))) { for (const q of panels) if (q.name === n) { q.mat.uniforms.uMap.value = tex.panels; q.mat.uniforms.uRect.value = q.lo; } e.tex.dispose(); sharpTex.delete(n); dirty = true; } }
 let filmsAsked = false; const FILMS = {1: 'abcdef', 2: 'abcd', 3: 'abc', 4: 'abcd', 5: 'abcdefgh', 7: 'abcd', 8: 'ab', 9: 'ab', 10: 'ab', 11: 'ab', 12: 'ab', 13: 'ab', 14: 'ab', 15: 'ab', 16: 'a'};
-function films(now) { const near = Math.hypot(cam.position.x, cam.position.z) < 11 && mode !== 'plan' && mode !== 'orbit'; if (!near) return false; if (!filmsAsked) { filmsAsked = true; for (const s of screens) for (const [i, x] of [...FILMS[s.n]].entries()) if (i) image(`./s/${s.n}${x}.webp`).then(im => s.list[i] = texture(im)).catch(() => {}); }
+function films(now) { const near = Math.hypot(cam.position.x, cam.position.z) < 11 && mode !== 'plan' && mode !== 'orbit'; if (!near) return false; if (!filmsAsked) { filmsAsked = true; for (const s of screens) for (const [i, x] of [...FILMS[s.n]].entries()) if (i) image(`./s/${s.n}${x}.webp?v=r03`).then(im => s.list[i] = texture(im)).catch(() => {}); }
   let live = false; for (const s of screens) { const all = s.list.filter(Boolean).length, u = s.m.material.uniforms; if (all < 2) continue; const c = (now / 6000 + s.n * .23), i = Math.floor(c) % all, f = smooth((c % 1 - .86) / .14); if (s.k !== i || f !== u.uF.value) { live = true; s.k = i; u.uA.value = s.list[i]; u.uB.value = s.list[(i + 1) % all]; u.uF.value = f; } } return live && !calm; }
 
 // ---------- frame loop: draws only when something changed, at most 60 times a second, and softens itself while moving on slow machines ----------
@@ -257,13 +257,13 @@ canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); tip('The 
 
 // ---------- open: first only what the first picture needs, then the rest while the visitor reads the welcome ----------
 const LATE = ['labels', 'fascia'], tex = {}; let ready2 = false;
-const bytes = async f => { const s = atob((await import(`./${f}.js`)).default), n = s.length, a = new Uint8Array(n); for (let i = 0; i < n; i++) a[i] = s.charCodeAt(i); return new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); };
+const bytes = async f => { const s = atob((await import(`./${f}.js?v=r03`)).default), n = s.length, a = new Uint8Array(n); for (let i = 0; i < n; i++) a[i] = s.charCodeAt(i); return new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); };
 const pack = f => bytes(f).catch(() => new Promise(r => setTimeout(r, 900)).then(() => bytes(f)));
 const rest = f => new Promise(ok => (window.requestIdleCallback || (g => setTimeout(g, 60)))(() => ok(), {timeout: 400})).then(f);
 try {
   const m = opt.light ? '_m' : '', files = {floor: `floor${m}`, ply: 'ply', step: 'step', gravel: 'gravel', panels: 'panels', layers: `layers${m}`, light: `light${m}`, env: `env${m}`, ...Object.fromEntries(LATE.map(k => [k, k + '_s']))}; total = Object.keys(files).length + 7;
   const model = pack('m0').then(b => { ticks += 2; tick(); return b; });
-  const got = Object.fromEntries(await Promise.all(Object.entries(files).map(async ([k, f]) => [k, await image(`./${f}.webp`).catch(() => image(`./${f}.webp?again`)).catch(e => { if (['light', 'layers', 'panels'].includes(k)) throw e; const c = document.createElement('canvas'); c.width = c.height = 4; return c; })]))); const rep = {floor: 1, ply: 1, step: 1, gravel: 1};
+  const got = Object.fromEntries(await Promise.all(Object.entries(files).map(async ([k, f]) => [k, await image(`./${f}.webp?v=r03`).catch(() => image(`./${f}.webp?v=r03&again`)).catch(e => { if (['light', 'layers', 'panels'].includes(k)) throw e; const c = document.createElement('canvas'); c.width = c.height = 4; return c; })]))); const rep = {floor: 1, ply: 1, step: 1, gravel: 1};
   for (const k in got) if (!['layers', 'light', 'env'].includes(k)) tex[k] = texture(got[k], {repeat: !!rep[k]}); tex.map = PARTS.panels; U.uArr.value = stack(got.layers); U.uLM.value = texture(got.light, {data: true, mips: false}); U.uEnv.value = texture(got.env, {data: true, repeat: true});
   unpack(await model, tex); tick();
   await document.fonts?.load('500 20px Cinzel').catch(() => {}); redPath(info.layout.route.filter(p => p[1] < 11)); places(); planTour(); size(); place(...START); setMode('intro'); for (const n in on) layer[n].visible = true; for (const o of [U.uLM, U.uArr, U.uEnv]) gl.initTexture(o.value); setRes(cap(1.5)); cam.rotation.set(pitch, yaw, 0, 'YXZ'); cam.updateMatrixWorld(); cull(); gl.render(scene, cam); tick();
@@ -274,9 +274,9 @@ try {
   (async () => {
     for (const x of await Promise.all([...Array(PARTS.parts - 1)].map((_, i) => pack(`m${i + 1}`)))) await rest(() => { unpack(x, tex); again(); });
     ready2 = true; await rest(sharpen); again();
-    for (const s of screens) { s.n = +s.n; image(`./s/${s.n}a.webp`).then(i => { s.list[0] = texture(i); s.m.material.uniforms.uA.value = s.m.material.uniforms.uB.value = s.list[0]; dirty = true; }).catch(() => {}); }
-    for (const k of LATE) await image(`./${k}${m}.webp`).then(i => rest(() => { const old = tex[k], t = tex[k] = texture(i); gl.initTexture(t); for (const q of late[k] || []) q.uniforms.uMap.value = t; old.dispose(); again(); })).catch(() => {});
-    try { const [raw, a, b] = await Promise.all([pack('npc'), image(`./people${m}.webp`), image(`./hair${m}.webp`)]); tex.people = texture(a); tex.hair = texture(b); await rest(() => { npc = new People(raw, {make, U, tex}); npc.poly = info.layout.poly; layer.People.add(npc.group); dirty = true; }); } catch (e) { console.warn('people', e); }
+    for (const s of screens) { s.n = +s.n; image(`./s/${s.n}a.webp?v=r03`).then(i => { s.list[0] = texture(i); s.m.material.uniforms.uA.value = s.m.material.uniforms.uB.value = s.list[0]; dirty = true; }).catch(() => {}); }
+    for (const k of LATE) await image(`./${k}${m}.webp?v=r03`).then(i => rest(() => { const old = tex[k], t = tex[k] = texture(i); gl.initTexture(t); for (const q of late[k] || []) q.uniforms.uMap.value = t; old.dispose(); again(); })).catch(() => {});
+    try { const [raw, a, b] = await Promise.all([pack('npc'), image(`./people${m}.webp?v=r03`), image(`./hair${m}.webp?v=r03`)]); tex.people = texture(a); tex.hair = texture(b); await rest(() => { npc = new People(raw, {make, U, tex}); npc.poly = info.layout.poly; layer.People.add(npc.group); dirty = true; }); } catch (e) { console.warn('people', e); }
     done = true; performance.mark('all');
   })().catch(e => { console.error(e); tip('Part of the pavilion did not load. Reload the page to try again.', 12); });
 } catch (e) { $('load').textContent = 'The 3D view did not open. Reload the page, or try Chrome, Edge or Safari 16.4 and newer.'; console.error(e); }
